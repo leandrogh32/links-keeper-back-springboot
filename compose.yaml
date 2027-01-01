@@ -4,15 +4,15 @@ services:
     container_name: links-keeper-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-links_keeper}
-      POSTGRES_USER: ${POSTGRES_USER:-links_keeper}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-links_keeper}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - links_keeper_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-links_keeper} -d ${POSTGRES_DB:-links_keeper}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 10
