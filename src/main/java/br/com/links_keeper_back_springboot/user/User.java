@@ -36,9 +36,11 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+	/** Construtor exigido pelo JPA para materializar a entidade. */
     protected User() {
     }
 
+	/** Inicializa os horários de criação e atualização antes da primeira persistência. */
     @PrePersist
     protected void onCreate() {
         LocalDateTime now = LocalDateTime.now();
@@ -46,43 +48,62 @@ public class User {
         updatedAt = now;
     }
 
+	/** Atualiza o horário de alteração antes de persistir mudanças na entidade. */
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
 
+	/** Retorna o identificador UUID da conta. */
     public UUID getId() {
         return id;
     }
 
+	/** Retorna o nome de usuário da conta. */
     public String getUsername() {
         return username;
     }
 
+	/**
+	 * Define o nome de usuário da conta.
+	 * @param username nome de usuário a ser armazenado
+	 */
     public void setUsername(String username) {
         this.username = username;
     }
 
+	/** Retorna o endereço de e-mail da conta. */
     public String getEmail() {
         return email;
     }
 
+	/**
+	 * Define o endereço de e-mail da conta.
+	 * @param email endereço de e-mail a ser armazenado
+	 */
     public void setEmail(String email) {
         this.email = email;
     }
 
+	/** Retorna o valor armazenado para a senha da conta. */
     public String getPassword() {
         return password;
     }
 
+	/**
+	 * Define o valor da senha da conta.
+	 * @param password senha no formato esperado pela camada de autenticação
+	 */
     public void setPassword(String password) {
         this.password = password;
     }
 
+	/** Retorna a data e hora em que a conta foi criada. */
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
+	/** Retorna a data e hora da última alteração da conta. */
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
